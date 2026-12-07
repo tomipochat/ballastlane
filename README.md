@@ -47,11 +47,6 @@ cd backend && dotnet test                       # 180 tests: domain, application
 cd frontend && npm run test:ci                 # 60 tests (Vitest), runs once and exits
 ```
 
-> **Stop the API before running `dotnet test`.** The test build recompiles the Api project into
-> the same `bin` folder, and on Windows a running API locks those DLLs (`MSB3027: Could not copy
-> … The file is locked by: "FeatureFlags.Api"`). The tests don't need the API running: they
-> start their own in-memory instance.
-
 ---
 
 ## What it does
@@ -66,7 +61,7 @@ cd frontend && npm run test:ci                 # 60 tests (Vitest), runs once an
   accent, IBM Plex Mono labels and `[01]` indices, orange calls to action, blue-header "spec
   cards", hairline-bordered lists, and a Light/Dark switch. It's built by overriding Angular
   Material's system tokens in one place (`src/styles.scss`), so every component follows the theme.
-  The browser-tab icon is Ballast Lane's favicon, used only for this interview exercise; the logo
+  The browser-tab icon is Ballast Lane's favicon, used only for this interview exercise since the logo
   is Ballast Lane's trademark.
 
 ### Business rules (Application layer)
@@ -232,7 +227,7 @@ cancellation and pending state), and the login page, flag row and flag form comp
 | **JWT in localStorage** | Simple and survives a refresh. Trade-off: exposed to XSS. An httpOnly cookie plus CSRF protection would be the production choice. |
 | **Angular: standalone, signals, OnPush, zoneless; page-scoped store; smart/presentational split** | Current Angular idioms; state lives with the page that owns it. |
 
-### Known limitations and next steps
+### Known limitations and next steps (if this was a real product)
 
 - Schema is created with `CREATE TABLE IF NOT EXISTS`; a real system would use versioned
   migrations (e.g. DbUp).
