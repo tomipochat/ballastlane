@@ -43,14 +43,6 @@ export class FlagsStore {
   readonly loading = computed(() => this.state().loading);
   readonly loadError = computed(() => this.state().loadError);
   readonly pendingIds = computed(() => this.state().pendingIds);
-  readonly summary = computed(() => {
-    const flags = this.flags();
-    return {
-      total: flags.length,
-      enabled: flags.filter((f) => f.isEnabled).length,
-      liveInProduction: flags.filter((f) => f.environment === 'Production' && f.isEnabled).length,
-    };
-  });
 
   constructor() {
     // switchMap drops stale responses when filters change faster than the API answers.

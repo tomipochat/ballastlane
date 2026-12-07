@@ -73,20 +73,6 @@ describe('FlagsStore', () => {
     expect(store.flags()).toHaveLength(1);
   });
 
-  it('summary counts enabled and live production flags', () => {
-    api.list.mockReturnValue(
-      of([
-        aFlag({ id: '1', environment: 'Production', isEnabled: true }),
-        aFlag({ id: '2', environment: 'Production', isEnabled: false }),
-        aFlag({ id: '3', environment: 'Staging', isEnabled: true }),
-      ]),
-    );
-
-    store.load();
-
-    expect(store.summary()).toEqual({ total: 3, enabled: 2, liveInProduction: 1 });
-  });
-
   it('create reloads the list so server ordering and filters apply', () => {
     api.create.mockReturnValue(of(aFlag()));
 

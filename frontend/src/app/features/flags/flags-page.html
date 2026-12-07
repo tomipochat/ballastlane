@@ -1,71 +1,36 @@
-@let summary = store.summary();
-<section class="hero">
-  <div class="hero__copy">
-    <span class="eyebrow mono-label">Feature management · Dev → Staging → Prod</span>
-    <h1 class="display hero__title">Ship dark.<br /><em>Release gradually.</em></h1>
-    <p class="lead">
-      Toggle features per environment and roll them out to a percentage of users, without a redeploy.
-    </p>
-    <div class="hero__actions">
-      <button mat-flat-button class="cta" (click)="openCreate()">New flag <span aria-hidden="true">→</span></button>
-      <a mat-stroked-button class="secondary" href="/scalar" target="_blank" rel="noopener">Explore the API</a>
-    </div>
-  </div>
-
-  <aside class="spec-card summary" aria-label="Summary">
-    <div class="spec-card__header">
-      <span class="mono-label">Flag summary</span>
-      <span class="mono-label">{{ store.filter().environment ?? 'All envs' }}</span>
-    </div>
-    <dl>
-      <div class="summary__row">
-        <dt class="mono-label">Flags</dt>
-        <dd>{{ summary.total }}</dd>
-      </div>
-      <div class="summary__row">
-        <dt class="mono-label">Enabled</dt>
-        <dd>{{ summary.enabled }}</dd>
-      </div>
-      <div class="summary__row">
-        <dt class="mono-label">Live in production</dt>
-        <dd class="accent">{{ summary.liveInProduction }}</dd>
-      </div>
-    </dl>
-  </aside>
-</section>
-
 <section class="flags" aria-labelledby="flags-heading">
   <div class="section-head">
     <div>
       <span class="mono-label">[01] — Flags</span>
-      <h2 id="flags-heading" class="display section-title">All <em>flags</em></h2>
+      <h1 id="flags-heading" class="display section-title">All <em>flags</em></h1>
     </div>
+    <button mat-flat-button class="cta" (click)="openCreate()">New flag <span aria-hidden="true">→</span></button>
+  </div>
 
-    <div class="filters" role="search">
-      <mat-button-toggle-group
-        class="env-filter"
-        [value]="store.filter().environment ?? 'All'"
-        (change)="onEnvironmentChange($event.value)"
-        aria-label="Environment"
-        hideSingleSelectionIndicator
-      >
-        <mat-button-toggle value="All">All</mat-button-toggle>
-        @for (environment of environments; track environment) {
-          <mat-button-toggle [value]="environment">{{ environment }}</mat-button-toggle>
-        }
-      </mat-button-toggle-group>
+  <div class="filters" role="search">
+    <mat-button-toggle-group
+      class="env-filter"
+      [value]="store.filter().environment ?? 'All'"
+      (change)="onEnvironmentChange($event.value)"
+      aria-label="Environment"
+      hideSingleSelectionIndicator
+    >
+      <mat-button-toggle value="All">All</mat-button-toggle>
+      @for (environment of environments; track environment) {
+        <mat-button-toggle [value]="environment">{{ environment }}</mat-button-toggle>
+      }
+    </mat-button-toggle-group>
 
-      <mat-form-field class="search" subscriptSizing="dynamic">
-        <mat-icon matPrefix>search</mat-icon>
-        <mat-label>Search key or name</mat-label>
-        <input matInput type="search" [formControl]="search" autocomplete="off" />
-        @if (search.value) {
-          <button mat-icon-button matSuffix type="button" (click)="clearSearch()" aria-label="Clear search">
-            <mat-icon>close</mat-icon>
-          </button>
-        }
-      </mat-form-field>
-    </div>
+    <mat-form-field class="search" subscriptSizing="dynamic">
+      <mat-icon matPrefix>search</mat-icon>
+      <mat-label>Search key or name</mat-label>
+      <input matInput type="search" [formControl]="search" autocomplete="off" />
+      @if (search.value) {
+        <button mat-icon-button matSuffix type="button" (click)="clearSearch()" aria-label="Clear search">
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
   </div>
 
   <div class="progress-slot">

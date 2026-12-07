@@ -44,7 +44,7 @@ are seeded across the three environments. To reset the data, stop the API and de
 
 ```bash
 cd backend && dotnet test                       # 180 tests: domain, application, infrastructure, API
-cd frontend && npm test -- --watch=false        # 61 tests (Vitest)
+cd frontend && npm test -- --watch=false        # 60 tests (Vitest)
 ```
 
 ---
