@@ -20,7 +20,7 @@
         } @else if (key.hasError('minlength') || key.hasError('maxlength')) {
           <mat-error>{{ rules.keyMinLength }}-{{ rules.keyMaxLength }} characters</mat-error>
         } @else if (key.hasError('pattern')) {
-          <mat-error>Lowercase letters and digits separated by single hyphens</mat-error>
+          <mat-error>Use kebab-case, e.g. new-checkout</mat-error>
         } @else if (key.hasError('server')) {
           <mat-error>{{ key.getError('server') }}</mat-error>
         }

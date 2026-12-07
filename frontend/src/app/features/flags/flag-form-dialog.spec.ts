@@ -52,7 +52,7 @@ describe('FlagFormDialog', () => {
     await submit();
 
     expect(store.create).not.toHaveBeenCalled();
-    expect(element.textContent).toContain('Lowercase letters and digits separated by single hyphens');
+    expect(element.textContent).toContain('Use kebab-case, e.g. new-checkout');
     expect(element.textContent).toContain('Name is required');
   });
 

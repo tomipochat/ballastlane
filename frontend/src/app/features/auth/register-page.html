@@ -8,16 +8,6 @@
   </header>
 
   <div class="layout">
-    <section class="pitch">
-      <span class="eyebrow mono-label">New account · Signed in right away</span>
-      <h1 class="display">Join the team.<br /><em>Start flagging.</em></h1>
-      <ul class="points">
-        <li><span class="mono-label">[01]</span> Username: 3-32 letters, digits, . _ -</li>
-        <li><span class="mono-label">[02]</span> Password: 8+ characters, a letter and a digit</li>
-        <li><span class="mono-label">[03]</span> Stored as a salted PBKDF2 hash, never in plain text</li>
-      </ul>
-    </section>
-
     <section class="spec-card card" aria-labelledby="register-title">
       <div class="spec-card__header">
         <span class="mono-label" id="register-title">Create account</span>
@@ -31,6 +21,7 @@
         <mat-form-field>
           <mat-label>Username</mat-label>
           <input matInput formControlName="username" autocomplete="username" />
+          <mat-hint>3-32 characters: letters, digits, . _ -</mat-hint>
           @let username = form.controls.username;
           @if (username.hasError('required')) {
             <mat-error>Username is required</mat-error>
@@ -57,6 +48,7 @@
         <mat-form-field>
           <mat-label>Password</mat-label>
           <input matInput type="password" formControlName="password" autocomplete="new-password" />
+          <mat-hint>At least 8 characters, with a letter and a digit</mat-hint>
           @let password = form.controls.password;
           @if (password.hasError('required')) {
             <mat-error>Password is required</mat-error>

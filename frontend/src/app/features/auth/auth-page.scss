@@ -44,49 +44,28 @@
 .layout {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 440px;
-  align-items: center;
-  gap: 64px;
-}
-
-.pitch .display {
-  margin-top: 24px;
-  font-size: clamp(44px, 6.5vw, 88px);
-}
-
-.points {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 36px 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--app-muted);
-  font-size: 16px;
-
-  .mono-label {
-    margin-right: 10px;
-    color: var(--app-blue);
-  }
+  place-items: center;
 }
 
 .card {
   position: relative;
+  width: 100%;
+  max-width: 440px;
 }
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 16px;
   padding: 24px 22px 0;
 }
 
 .submit {
-  margin-top: 8px;
+  margin-top: 4px;
 }
 
 .form-error {
-  margin: 0 0 8px;
+  margin: 0;
   padding: 10px 12px;
   border-radius: var(--app-radius);
   color: var(--mat-sys-on-error-container);
@@ -144,30 +123,13 @@ mat-progress-bar {
   left: 0;
 }
 
-@media (max-width: 959px) {
-  .layout {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    align-items: start;
-    padding-top: 16px;
-  }
-
-  .card {
-    max-width: 480px;
-    width: 100%;
-  }
-
-  .points {
-    display: none;
-  }
-}
-
 @media (max-width: 599px) {
   .page {
     padding: 0 16px 32px;
   }
 
-  .pitch .display {
-    font-size: 40px;
+  .layout {
+    place-items: start center;
+    padding-top: 16px;
   }
 }
