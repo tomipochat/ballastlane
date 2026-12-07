@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Text.Json;
 using FeatureFlags.Application.Users;
 using Microsoft.AspNetCore.Mvc;
 
@@ -77,15 +78,16 @@ public sealed class IdentityApiTests(ApiFactory factory) : IClassFixture<ApiFact
     }
 
     [Theory]
-    [InlineData("flags")]
-    [InlineData("identity")]
-    public async Task OpenApiDocuments_AreExposedPerApi(string document)
+    [InlineData("flags", "/api/flags", "/api/auth/login")]
+    [InlineData("identity", "/api/auth/login", "/api/flags")]
+    public async Task OpenApiDocuments_AreExposedPerApi(string document, string expectedPath, string foreignPath)
     {
         var response = await factory.CreateClient().GetAsync($"/openapi/{document}.json", _ct);
 
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
-        var json = await response.Content.ReadAsStringAsync(_ct);
-        json.ShouldContain(document == "flags" ? "/api/flags" : "/api/auth/login");
-        json.ShouldNotContain(document == "flags" ? "/api/auth/login" : "/api/flags");
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync(_ct));
+        var paths = json.RootElement.GetProperty("paths").EnumerateObject().Select(p => p.Name).ToList();
+        paths.ShouldContain(expectedPath);
+        paths.ShouldNotContain(foreignPath);
     }
 }

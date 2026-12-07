@@ -1,0 +1,52 @@
+# Manual requests for the API (VS / Rider / VS Code REST Client).
+@baseUrl = http://localhost:5080
+
+### Public: evaluate a flag for a subject (no token needed)
+GET {{baseUrl}}/api/flags/evaluate/new-checkout?environment=Production&subject=user-42
+
+### Identity API: register (public)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{ "username": "jane.doe", "email": "jane@example.com", "password": "Passw0rd!" }
+
+### Identity API: login with the seeded demo user (public)
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{ "username": "demo", "password": "Demo1234!" }
+
+### Identity API: current user (authorized)
+GET {{baseUrl}}/api/users/me
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Flags API: list (authorized)
+GET {{baseUrl}}/api/flags?environment=Production&search=check
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### Flags API: create
+# @name created
+POST {{baseUrl}}/api/flags
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "key": "beta-dashboard", "name": "Beta dashboard", "description": "New analytics UI", "environment": "Development", "isEnabled": true, "rolloutPercentage": 30 }
+
+### Flags API: update
+PUT {{baseUrl}}/api/flags/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Beta dashboard", "description": "New analytics UI", "isEnabled": true, "rolloutPercentage": 60 }
+
+### Flags API: business rule -> 422 (Production requires Staging first)
+POST {{baseUrl}}/api/flags
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "key": "beta-dashboard", "name": "Beta dashboard", "environment": "Production", "isEnabled": true, "rolloutPercentage": 100 }
+
+### Flags API: delete
+DELETE {{baseUrl}}/api/flags/{{created.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}

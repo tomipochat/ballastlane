@@ -14,7 +14,7 @@ namespace FeatureFlags.Api.Tests.Integration;
 /// Boots the real API (middleware, auth, controllers, SQLite) in memory.
 /// Each factory gets its own private in-memory database, seeded with demo data.
 /// </summary>
-public sealed class ApiFactory : WebApplicationFactory<Program>
+public class ApiFactory : WebApplicationFactory<Program>
 {
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web)
     {
