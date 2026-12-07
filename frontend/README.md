@@ -1,0 +1,11 @@
+# Feature Flags – Web
+
+Angular 22 (standalone components, signals, zoneless) + Angular Material 3.
+See the [root README](../README.md) for setup and architecture.
+
+```bash
+npm install
+npm start          # http://localhost:4200, proxies /api to http://localhost:5080
+npm test -- --watch=false
+npm run build
+```

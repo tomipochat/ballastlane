@@ -1,0 +1,26 @@
+<mat-toolbar class="toolbar">
+  <a class="brand" routerLink="/flags" aria-label="Feature Flags home">
+    <mat-icon aria-hidden="true">toggle_on</mat-icon>
+    <span>Feature Flags</span>
+  </a>
+
+  <span class="spacer"></span>
+
+  @if (auth.user(); as user) {
+    <button mat-button [matMenuTriggerFor]="userMenu" aria-label="Account menu">
+      <mat-icon>account_circle</mat-icon>
+      <span class="username">{{ user.username }}</span>
+    </button>
+    <mat-menu #userMenu="matMenu" xPosition="before">
+      <div class="menu-header" aria-hidden="true">{{ user.email }}</div>
+      <button mat-menu-item (click)="auth.logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign out</span>
+      </button>
+    </mat-menu>
+  }
+</mat-toolbar>
+
+<main class="content">
+  <router-outlet />
+</main>

@@ -1,0 +1,80 @@
+<header class="header">
+  <div>
+    <h1>Feature flags</h1>
+    @let summary = store.summary();
+    <p class="summary">
+      {{ summary.total }} {{ summary.total === 1 ? 'flag' : 'flags' }} · {{ summary.enabled }} enabled ·
+      {{ summary.liveInProduction }} live in Production
+    </p>
+  </div>
+  <button mat-flat-button (click)="openCreate()">
+    <mat-icon>add</mat-icon>
+    New flag
+  </button>
+</header>
+
+<section class="filters" aria-label="Filters">
+  <mat-button-toggle-group
+    [value]="store.filter().environment ?? 'All'"
+    (change)="onEnvironmentChange($event.value)"
+    aria-label="Environment"
+    hideSingleSelectionIndicator
+  >
+    <mat-button-toggle value="All">All</mat-button-toggle>
+    @for (environment of environments; track environment) {
+      <mat-button-toggle [value]="environment">{{ environment }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+
+  <mat-form-field class="search" subscriptSizing="dynamic">
+    <mat-icon matPrefix>search</mat-icon>
+    <mat-label>Search key or name</mat-label>
+    <input matInput type="search" [formControl]="search" autocomplete="off" />
+    @if (search.value) {
+      <button mat-icon-button matSuffix type="button" (click)="clearSearch()" aria-label="Clear search">
+        <mat-icon>close</mat-icon>
+      </button>
+    }
+  </mat-form-field>
+</section>
+
+<div class="progress-slot">
+  @if (store.loading()) {
+    <mat-progress-bar mode="indeterminate" aria-label="Loading flags" />
+  }
+</div>
+
+@if (store.loadError(); as error) {
+  <div class="state error" role="alert">
+    <mat-icon aria-hidden="true">cloud_off</mat-icon>
+    <p>{{ error.message }}</p>
+    <button mat-stroked-button (click)="store.load()">Try again</button>
+  </div>
+} @else {
+  <ul class="list" aria-label="Flags">
+    @for (flag of store.flags(); track flag.id) {
+      <li>
+        <app-flag-row
+          [flag]="flag"
+          [pending]="store.pendingIds().has(flag.id)"
+          (toggled)="toggle($event)"
+          (edit)="openEdit($event)"
+          (remove)="confirmDelete($event)"
+          (evaluate)="openEvaluate($event)"
+        />
+      </li>
+    } @empty {
+      @if (!store.loading()) {
+        <li class="state">
+          <mat-icon aria-hidden="true">flag</mat-icon>
+          @if (store.filter().search || store.filter().environment) {
+            <p>No flags match these filters.</p>
+          } @else {
+            <p>No flags yet. Create your first one.</p>
+            <button mat-stroked-button (click)="openCreate()">New flag</button>
+          }
+        </li>
+      }
+    }
+  </ul>
+}

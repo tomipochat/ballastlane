@@ -1,0 +1,91 @@
+@if (saving()) {
+  <mat-progress-bar mode="indeterminate" class="progress" />
+}
+
+<h2 mat-dialog-title>{{ isEdit ? 'Edit flag' : 'New flag' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content class="content">
+    <div class="pair">
+      <mat-form-field>
+        <mat-label>Key</mat-label>
+        <input matInput formControlName="key" placeholder="new-checkout" autocomplete="off" spellcheck="false" />
+        <mat-hint>{{ isEdit ? 'Keys cannot change once created' : 'kebab-case, used by client apps' }}</mat-hint>
+        @let key = form.controls.key;
+        @if (key.hasError('required')) {
+          <mat-error>Key is required</mat-error>
+        } @else if (key.hasError('minlength') || key.hasError('maxlength')) {
+          <mat-error>{{ rules.keyMinLength }}-{{ rules.keyMaxLength }} characters</mat-error>
+        } @else if (key.hasError('pattern')) {
+          <mat-error>Lowercase letters and digits separated by single hyphens</mat-error>
+        } @else if (key.hasError('server')) {
+          <mat-error>{{ key.getError('server') }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Environment</mat-label>
+        <mat-select formControlName="environment">
+          @for (environment of environments; track environment) {
+            <mat-option [value]="environment">{{ environment }}</mat-option>
+          }
+        </mat-select>
+        @if (isEdit) {
+          <mat-hint>Fixed for an existing flag</mat-hint>
+        }
+      </mat-form-field>
+    </div>
+
+    <mat-form-field>
+      <mat-label>Name</mat-label>
+      <input matInput formControlName="name" autocomplete="off" />
+      @let name = form.controls.name;
+      @if (name.hasError('required')) {
+        <mat-error>Name is required</mat-error>
+      } @else if (name.hasError('maxlength')) {
+        <mat-error>At most {{ rules.nameMaxLength }} characters</mat-error>
+      } @else if (name.hasError('server')) {
+        <mat-error>{{ name.getError('server') }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field>
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="2"></textarea>
+      <mat-hint align="end">{{ form.controls.description.value.length }} / {{ rules.descriptionMaxLength }}</mat-hint>
+      @if (form.controls.description.hasError('maxlength')) {
+        <mat-error>At most {{ rules.descriptionMaxLength }} characters</mat-error>
+      }
+    </mat-form-field>
+
+    <section class="state" aria-label="Rollout">
+      <mat-slide-toggle formControlName="isEnabled">Enabled</mat-slide-toggle>
+
+      <div class="slider">
+        <label id="rollout-label" for="rollout-input">
+          Rollout <strong>{{ form.controls.rolloutPercentage.value }}%</strong>
+        </label>
+        <mat-slider min="0" max="100" step="5" discrete [displayWith]="formatPercent">
+          <input id="rollout-input" matSliderThumb formControlName="rolloutPercentage" aria-labelledby="rollout-label" />
+        </mat-slider>
+        <span class="hint">Users are bucketed by a stable hash, so each one keeps the same answer.</span>
+      </div>
+    </section>
+
+    @if (showPromotionHint()) {
+      <p class="notice" role="note">
+        <mat-icon aria-hidden="true">info</mat-icon>
+        Production flags can only be enabled once the same key is enabled in Staging.
+      </p>
+    }
+
+    @if (error(); as message) {
+      <p class="form-error" role="alert">{{ message }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>Cancel</button>
+    <button mat-flat-button type="submit" [disabled]="saving()">{{ isEdit ? 'Save changes' : 'Create flag' }}</button>
+  </mat-dialog-actions>
+</form>

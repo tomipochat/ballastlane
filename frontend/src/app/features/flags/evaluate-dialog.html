@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>Test evaluation</h2>
+
+<mat-dialog-content>
+  <p class="intro">
+    What does <code>{{ flag.key }}</code> return in <strong>{{ flag.environment }}</strong> for this user?
+  </p>
+
+  <form class="query" (submit)="evaluate($event)">
+    <mat-form-field subscriptSizing="dynamic">
+      <mat-label>Subject (user id, session id...)</mat-label>
+      <input matInput [formControl]="subject" autocomplete="off" />
+    </mat-form-field>
+    <button mat-flat-button type="submit" [disabled]="subject.invalid || loading()">Evaluate</button>
+  </form>
+
+  <div aria-live="polite">
+    @if (result(); as r) {
+      <p class="result" [class.on]="r.enabled">
+        <mat-icon aria-hidden="true">{{ r.enabled ? 'check_circle' : 'cancel' }}</mat-icon>
+        <span>
+          <strong>{{ r.enabled ? 'ON' : 'OFF' }}</strong> for <code>{{ r.subjectKey }}</code>
+        </span>
+      </p>
+    }
+    @if (error(); as message) {
+      <p class="result" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <p class="hint">
+    Uses the public <code>GET /api/flags/evaluate/{{ flag.key }}</code> endpoint. With a
+    {{ flag.rolloutPercentage }}% rollout, the same subject always gets the same answer.
+  </p>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Close</button>
+</mat-dialog-actions>

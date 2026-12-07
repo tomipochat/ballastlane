@@ -1,0 +1,151 @@
+:host {
+  display: block;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px auto;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  background: var(--mat-sys-surface);
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: var(--mat-sys-outline);
+  }
+
+  &.off .name {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.identity {
+  min-width: 0;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.name {
+  font: var(--mat-sys-title-medium);
+}
+
+.key {
+  display: inline-block;
+  margin-top: 2px;
+  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--mat-sys-primary);
+}
+
+.description {
+  margin: 6px 0 0;
+  overflow: hidden;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.env {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: var(--mat-sys-label-small);
+  letter-spacing: 0.02em;
+}
+
+.env-development {
+  color: var(--mat-sys-on-secondary-container);
+  background: var(--mat-sys-secondary-container);
+}
+
+.env-staging {
+  color: var(--mat-sys-on-tertiary-container);
+  background: var(--mat-sys-tertiary-container);
+}
+
+.env-production {
+  color: var(--mat-sys-on-error-container);
+  background: var(--mat-sys-error-container);
+}
+
+.rollout {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.rollout-label {
+  display: flex;
+  justify-content: space-between;
+
+  strong {
+    color: var(--mat-sys-on-surface);
+  }
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--mat-sys-surface-container-highest);
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--mat-sys-primary);
+    transition: width 250ms ease;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.danger {
+  color: var(--mat-sys-error);
+
+  mat-icon {
+    color: inherit;
+  }
+}
+
+@media (max-width: 719px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'identity actions'
+      'rollout rollout';
+    gap: 12px;
+    padding: 14px 12px 14px 16px;
+  }
+
+  .identity {
+    grid-area: identity;
+  }
+
+  .actions {
+    grid-area: actions;
+    align-self: start;
+  }
+
+  .rollout {
+    grid-area: rollout;
+  }
+
+  .description {
+    white-space: normal;
+  }
+}

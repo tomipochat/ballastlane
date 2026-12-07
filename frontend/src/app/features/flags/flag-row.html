@@ -1,0 +1,57 @@
+@let f = flag();
+<article class="row" [class.off]="!f.isEnabled" [attr.aria-label]="f.name + ' in ' + f.environment">
+  <div class="identity">
+    <div class="title">
+      <span class="name">{{ f.name }}</span>
+      <span class="env env-{{ f.environment.toLowerCase() }}">{{ f.environment }}</span>
+    </div>
+    <code class="key">{{ f.key }}</code>
+    @if (f.description) {
+      <p class="description">{{ f.description }}</p>
+    }
+  </div>
+
+  <div class="rollout" [matTooltip]="f.isEnabled ? 'Share of subjects that see the feature' : 'Disabled: nobody sees it'">
+    <div class="rollout-label">
+      <span>Rollout</span>
+      <strong>{{ f.isEnabled ? f.rolloutPercentage : 0 }}%</strong>
+    </div>
+    <div
+      class="bar"
+      role="progressbar"
+      aria-label="Effective rollout"
+      [attr.aria-valuenow]="f.isEnabled ? f.rolloutPercentage : 0"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <span [style.width.%]="f.isEnabled ? f.rolloutPercentage : 0"></span>
+    </div>
+    <span class="updated">Updated {{ f.updatedAt | date: 'mediumDate' }}</span>
+  </div>
+
+  <div class="actions">
+    <mat-slide-toggle
+      [checked]="f.isEnabled"
+      [disabled]="pending()"
+      (change)="onToggle($event)"
+      [aria-label]="(f.isEnabled ? 'Disable ' : 'Enable ') + f.key + ' in ' + f.environment"
+    />
+    <button mat-icon-button [matMenuTriggerFor]="menu" [disabled]="pending()" [attr.aria-label]="'More actions for ' + f.key">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+    <mat-menu #menu="matMenu" xPosition="before">
+      <button mat-menu-item (click)="edit.emit(f)">
+        <mat-icon>edit</mat-icon>
+        <span>Edit</span>
+      </button>
+      <button mat-menu-item (click)="evaluate.emit(f)">
+        <mat-icon>science</mat-icon>
+        <span>Test evaluation</span>
+      </button>
+      <button mat-menu-item class="danger" (click)="remove.emit(f)">
+        <mat-icon>delete</mat-icon>
+        <span>Delete</span>
+      </button>
+    </mat-menu>
+  </div>
+</article>
