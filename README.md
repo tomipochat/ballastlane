@@ -47,6 +47,11 @@ cd backend && dotnet test                       # 180 tests: domain, application
 cd frontend && npm test -- --watch=false        # 60 tests (Vitest)
 ```
 
+> **Stop the API before running `dotnet test`.** The test build recompiles the Api project into
+> the same `bin` folder, and on Windows a running API locks those DLLs (`MSB3027: Could not copy
+> … The file is locked by: "FeatureFlags.Api"`). The tests don't need the API running: they
+> start their own in-memory instance.
+
 ---
 
 ## What it does
