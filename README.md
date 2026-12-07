@@ -61,6 +61,8 @@ cd frontend && npm test -- --watch=false        # 60 tests (Vitest)
   accent, IBM Plex Mono labels and `[01]` indices, orange calls to action, blue-header "spec
   cards", hairline-bordered lists, and a Light/Dark switch. It's built by overriding Angular
   Material's system tokens in one place (`src/styles.scss`), so every component follows the theme.
+  The browser-tab icon is Ballast Lane's favicon, used only for this interview exercise; the logo
+  is Ballast Lane's trademark.
 
 ### Business rules (Application layer)
 
