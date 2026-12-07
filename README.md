@@ -44,7 +44,7 @@ are seeded across the three environments. To reset the data, stop the API and de
 
 ```bash
 cd backend && dotnet test                       # 180 tests: domain, application, infrastructure, API
-cd frontend && npm test -- --watch=false        # 58 tests (Vitest)
+cd frontend && npm test -- --watch=false        # 61 tests (Vitest)
 ```
 
 ---
@@ -57,6 +57,10 @@ cd frontend && npm test -- --watch=false        # 58 tests (Vitest)
   server, and different flags pick different users.
 - **Public evaluation endpoint** for client apps: `GET /api/flags/evaluate/{key}?environment=…&subject=…`.
 - **Accounts:** register, log in (JWT), and see the current user. Passwords are hashed with PBKDF2.
+- **UI:** styled to match ballastlane.com's visual language: Space Grotesk headlines with a blue
+  accent, IBM Plex Mono labels and `[01]` indices, orange calls to action, blue-header "spec
+  cards", hairline-bordered lists, and a Light/Dark switch. It's built by overriding Angular
+  Material's system tokens in one place (`src/styles.scss`), so every component follows the theme.
 
 ### Business rules (Application layer)
 

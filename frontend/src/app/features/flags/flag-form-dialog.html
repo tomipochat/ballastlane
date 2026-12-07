@@ -2,7 +2,10 @@
   <mat-progress-bar mode="indeterminate" class="progress" />
 }
 
-<h2 mat-dialog-title>{{ isEdit ? 'Edit flag' : 'New flag' }}</h2>
+<h2 mat-dialog-title class="title">
+  <span class="mono-label">{{ isEdit ? '[edit] — ' + existing!.environment : '[new] — Feature flag' }}</span>
+  <span>{{ isEdit ? 'Edit flag' : 'New flag' }}</span>
+</h2>
 
 <form [formGroup]="form" (ngSubmit)="save()" novalidate>
   <mat-dialog-content class="content">
@@ -86,6 +89,8 @@
 
   <mat-dialog-actions align="end">
     <button mat-button type="button" mat-dialog-close>Cancel</button>
-    <button mat-flat-button type="submit" [disabled]="saving()">{{ isEdit ? 'Save changes' : 'Create flag' }}</button>
+    <button mat-flat-button type="submit" class="cta" [disabled]="saving()">
+      {{ isEdit ? 'Save changes' : 'Create flag' }} <span aria-hidden="true">→</span>
+    </button>
   </mat-dialog-actions>
 </form>

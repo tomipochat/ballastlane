@@ -7,7 +7,6 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -17,6 +16,7 @@ import { switchMap } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { toApiError } from '../../core/http/api-error';
 import { applyServerErrors } from '../../core/http/apply-server-errors';
+import { ThemeToggle } from '../../shared/theme-toggle';
 
 /** Mirrors the API rules so users get instant feedback; the API stays the source of truth. */
 export const USERNAME_PATTERN = /^[A-Za-z0-9._-]{3,32}$/;
@@ -34,11 +34,11 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,
-    MatCardModule,
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
     MatProgressBarModule,
+    ThemeToggle,
   ],
   templateUrl: './register-page.html',
   styleUrl: './auth-page.scss',

@@ -18,6 +18,8 @@ import { FeatureFlag } from './flag.models';
 export class FlagRow {
   readonly flag = input.required<FeatureFlag>();
   readonly pending = input(false);
+  /** 1-based position in the list, shown as "01", "02"... */
+  readonly index = input(1);
 
   readonly toggled = output<FeatureFlag>();
   readonly edit = output<FeatureFlag>();

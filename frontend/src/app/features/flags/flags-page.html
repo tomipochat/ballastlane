@@ -1,80 +1,112 @@
-<header class="header">
-  <div>
-    <h1>Feature flags</h1>
-    @let summary = store.summary();
-    <p class="summary">
-      {{ summary.total }} {{ summary.total === 1 ? 'flag' : 'flags' }} · {{ summary.enabled }} enabled ·
-      {{ summary.liveInProduction }} live in Production
+@let summary = store.summary();
+<section class="hero">
+  <div class="hero__copy">
+    <span class="eyebrow mono-label">Feature management · Dev → Staging → Prod</span>
+    <h1 class="display hero__title">Ship dark.<br /><em>Release gradually.</em></h1>
+    <p class="lead">
+      Toggle features per environment and roll them out to a percentage of users, without a redeploy.
     </p>
+    <div class="hero__actions">
+      <button mat-flat-button class="cta" (click)="openCreate()">New flag <span aria-hidden="true">→</span></button>
+      <a mat-stroked-button class="secondary" href="/scalar" target="_blank" rel="noopener">Explore the API</a>
+    </div>
   </div>
-  <button mat-flat-button (click)="openCreate()">
-    <mat-icon>add</mat-icon>
-    New flag
-  </button>
-</header>
 
-<section class="filters" aria-label="Filters">
-  <mat-button-toggle-group
-    [value]="store.filter().environment ?? 'All'"
-    (change)="onEnvironmentChange($event.value)"
-    aria-label="Environment"
-    hideSingleSelectionIndicator
-  >
-    <mat-button-toggle value="All">All</mat-button-toggle>
-    @for (environment of environments; track environment) {
-      <mat-button-toggle [value]="environment">{{ environment }}</mat-button-toggle>
-    }
-  </mat-button-toggle-group>
-
-  <mat-form-field class="search" subscriptSizing="dynamic">
-    <mat-icon matPrefix>search</mat-icon>
-    <mat-label>Search key or name</mat-label>
-    <input matInput type="search" [formControl]="search" autocomplete="off" />
-    @if (search.value) {
-      <button mat-icon-button matSuffix type="button" (click)="clearSearch()" aria-label="Clear search">
-        <mat-icon>close</mat-icon>
-      </button>
-    }
-  </mat-form-field>
+  <aside class="spec-card summary" aria-label="Summary">
+    <div class="spec-card__header">
+      <span class="mono-label">Flag summary</span>
+      <span class="mono-label">{{ store.filter().environment ?? 'All envs' }}</span>
+    </div>
+    <dl>
+      <div class="summary__row">
+        <dt class="mono-label">Flags</dt>
+        <dd>{{ summary.total }}</dd>
+      </div>
+      <div class="summary__row">
+        <dt class="mono-label">Enabled</dt>
+        <dd>{{ summary.enabled }}</dd>
+      </div>
+      <div class="summary__row">
+        <dt class="mono-label">Live in production</dt>
+        <dd class="accent">{{ summary.liveInProduction }}</dd>
+      </div>
+    </dl>
+  </aside>
 </section>
 
-<div class="progress-slot">
-  @if (store.loading()) {
-    <mat-progress-bar mode="indeterminate" aria-label="Loading flags" />
-  }
-</div>
+<section class="flags" aria-labelledby="flags-heading">
+  <div class="section-head">
+    <div>
+      <span class="mono-label">[01] — Flags</span>
+      <h2 id="flags-heading" class="display section-title">All <em>flags</em></h2>
+    </div>
 
-@if (store.loadError(); as error) {
-  <div class="state error" role="alert">
-    <mat-icon aria-hidden="true">cloud_off</mat-icon>
-    <p>{{ error.message }}</p>
-    <button mat-stroked-button (click)="store.load()">Try again</button>
+    <div class="filters" role="search">
+      <mat-button-toggle-group
+        class="env-filter"
+        [value]="store.filter().environment ?? 'All'"
+        (change)="onEnvironmentChange($event.value)"
+        aria-label="Environment"
+        hideSingleSelectionIndicator
+      >
+        <mat-button-toggle value="All">All</mat-button-toggle>
+        @for (environment of environments; track environment) {
+          <mat-button-toggle [value]="environment">{{ environment }}</mat-button-toggle>
+        }
+      </mat-button-toggle-group>
+
+      <mat-form-field class="search" subscriptSizing="dynamic">
+        <mat-icon matPrefix>search</mat-icon>
+        <mat-label>Search key or name</mat-label>
+        <input matInput type="search" [formControl]="search" autocomplete="off" />
+        @if (search.value) {
+          <button mat-icon-button matSuffix type="button" (click)="clearSearch()" aria-label="Clear search">
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+    </div>
   </div>
-} @else {
-  <ul class="list" aria-label="Flags">
-    @for (flag of store.flags(); track flag.id) {
-      <li>
-        <app-flag-row
-          [flag]="flag"
-          [pending]="store.pendingIds().has(flag.id)"
-          (toggled)="toggle($event)"
-          (edit)="openEdit($event)"
-          (remove)="confirmDelete($event)"
-          (evaluate)="openEvaluate($event)"
-        />
-      </li>
-    } @empty {
-      @if (!store.loading()) {
-        <li class="state">
-          <mat-icon aria-hidden="true">flag</mat-icon>
-          @if (store.filter().search || store.filter().environment) {
-            <p>No flags match these filters.</p>
-          } @else {
-            <p>No flags yet. Create your first one.</p>
-            <button mat-stroked-button (click)="openCreate()">New flag</button>
-          }
-        </li>
-      }
+
+  <div class="progress-slot">
+    @if (store.loading()) {
+      <mat-progress-bar mode="indeterminate" aria-label="Loading flags" />
     }
-  </ul>
-}
+  </div>
+
+  @if (store.loadError(); as error) {
+    <div class="state error" role="alert">
+      <mat-icon aria-hidden="true">cloud_off</mat-icon>
+      <p>{{ error.message }}</p>
+      <button mat-stroked-button class="secondary" (click)="store.load()">Try again</button>
+    </div>
+  } @else {
+    <ul class="list" aria-label="Flags">
+      @for (flag of store.flags(); track flag.id; let i = $index) {
+        <li>
+          <app-flag-row
+            [flag]="flag"
+            [index]="i + 1"
+            [pending]="store.pendingIds().has(flag.id)"
+            (toggled)="toggle($event)"
+            (edit)="openEdit($event)"
+            (remove)="confirmDelete($event)"
+            (evaluate)="openEvaluate($event)"
+          />
+        </li>
+      } @empty {
+        @if (!store.loading()) {
+          <li class="state">
+            <span class="mono-label">[ empty ]</span>
+            @if (store.filter().search || store.filter().environment) {
+              <p>No flags match these filters.</p>
+            } @else {
+              <p>No flags yet. Create your first one.</p>
+              <button mat-flat-button class="cta" (click)="openCreate()">New flag <span aria-hidden="true">→</span></button>
+            }
+          </li>
+        }
+      }
+    </ul>
+  }
+</section>

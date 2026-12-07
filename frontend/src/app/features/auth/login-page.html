@@ -1,16 +1,32 @@
 <div class="page">
-  <mat-card class="card" appearance="outlined">
-    @if (submitting()) {
-      <mat-progress-bar mode="indeterminate" />
-    }
+  <header class="topbar">
+    <span class="brand">
+      <mat-icon class="brand__icon" aria-hidden="true">toggle_on</mat-icon>
+      <span class="brand__word">feature<em>flags</em></span>
+    </span>
+    <app-theme-toggle />
+  </header>
 
-    <mat-card-header>
-      <mat-icon mat-card-avatar class="logo" aria-hidden="true">toggle_on</mat-icon>
-      <mat-card-title>Sign in</mat-card-title>
-      <mat-card-subtitle>Manage feature flags across environments</mat-card-subtitle>
-    </mat-card-header>
+  <div class="layout">
+    <section class="pitch">
+      <span class="eyebrow mono-label">Feature management · Dev → Staging → Prod</span>
+      <h1 class="display">Ship dark.<br /><em>Release gradually.</em></h1>
+      <ul class="points">
+        <li><span class="mono-label">[01]</span> Flags per environment, promoted Staging → Production</li>
+        <li><span class="mono-label">[02]</span> Sticky percentage rollouts per user</li>
+        <li><span class="mono-label">[03]</span> Public evaluation API for client apps</li>
+      </ul>
+    </section>
 
-    <mat-card-content>
+    <section class="spec-card card" aria-labelledby="login-title">
+      <div class="spec-card__header">
+        <span class="mono-label" id="login-title">Sign in</span>
+        <span class="mono-label">Auth</span>
+      </div>
+      @if (submitting()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <mat-form-field>
           <mat-label>Username</mat-label>
@@ -46,21 +62,24 @@
           <p class="form-error" role="alert">{{ message }}</p>
         }
 
-        <button mat-flat-button type="submit" class="submit" [disabled]="submitting()">Sign in</button>
+        <button mat-flat-button type="submit" class="cta submit" [disabled]="submitting()">
+          Sign in <span aria-hidden="true">→</span>
+        </button>
       </form>
 
       <aside class="demo" aria-label="Demo account">
-        <mat-icon aria-hidden="true">info</mat-icon>
-        <span>
-          Demo account: <code>{{ demo.username }}</code> / <code>{{ demo.password }}</code>
+        <span class="mono-label">Demo</span>
+        <span class="demo__creds">
+          <code>{{ demo.username }}</code> / <code>{{ demo.password }}</code>
         </span>
-        <button mat-button type="button" (click)="useDemoAccount()" [disabled]="submitting()">Use it</button>
+        <button mat-stroked-button class="secondary demo__use" type="button" (click)="useDemoAccount()" [disabled]="submitting()">
+          Use it
+        </button>
       </aside>
-    </mat-card-content>
 
-    <mat-card-actions class="footer">
-      <span>New here?</span>
-      <a mat-button routerLink="/register">Create an account</a>
-    </mat-card-actions>
-  </mat-card>
+      <p class="switch">
+        New here? <a routerLink="/register">Create an account →</a>
+      </p>
+    </section>
+  </div>
 </div>

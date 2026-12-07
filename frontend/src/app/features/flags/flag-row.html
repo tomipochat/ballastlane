@@ -1,19 +1,20 @@
 @let f = flag();
 <article class="row" [class.off]="!f.isEnabled" [attr.aria-label]="f.name + ' in ' + f.environment">
+  <span class="index mono-label" aria-hidden="true">{{ index().toString().padStart(2, '0') }}</span>
+
   <div class="identity">
-    <div class="title">
-      <span class="name">{{ f.name }}</span>
-      <span class="env env-{{ f.environment.toLowerCase() }}">{{ f.environment }}</span>
-    </div>
+    <span class="name">{{ f.name }}</span>
     <code class="key">{{ f.key }}</code>
     @if (f.description) {
       <p class="description">{{ f.description }}</p>
     }
   </div>
 
+  <span class="env env-{{ f.environment.toLowerCase() }}">{{ f.environment }}</span>
+
   <div class="rollout" [matTooltip]="f.isEnabled ? 'Share of subjects that see the feature' : 'Disabled: nobody sees it'">
     <div class="rollout-label">
-      <span>Rollout</span>
+      <span class="mono-label">Rollout</span>
       <strong>{{ f.isEnabled ? f.rolloutPercentage : 0 }}%</strong>
     </div>
     <div
@@ -26,7 +27,7 @@
     >
       <span [style.width.%]="f.isEnabled ? f.rolloutPercentage : 0"></span>
     </div>
-    <span class="updated">Updated {{ f.updatedAt | date: 'mediumDate' }}</span>
+    <span class="updated mono-label">Updated {{ f.updatedAt | date: 'yyyy-MM-dd' }}</span>
   </div>
 
   <div class="actions">

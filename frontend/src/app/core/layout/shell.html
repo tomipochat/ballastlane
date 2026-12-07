@@ -1,26 +1,46 @@
-<mat-toolbar class="toolbar">
-  <a class="brand" routerLink="/flags" aria-label="Feature Flags home">
-    <mat-icon aria-hidden="true">toggle_on</mat-icon>
-    <span>Feature Flags</span>
-  </a>
+<header class="header">
+  <div class="header__inner">
+    <a class="brand" routerLink="/flags" aria-label="Feature Flags home">
+      <mat-icon class="brand__icon" aria-hidden="true">toggle_on</mat-icon>
+      <span class="brand__word">feature<em>flags</em></span>
+    </a>
 
-  <span class="spacer"></span>
+    <nav class="nav" aria-label="Main">
+      <a routerLink="/flags" routerLinkActive="active" ariaCurrentWhenActive="page">Flags</a>
+      <a href="/scalar" target="_blank" rel="noopener">API Docs ↗</a>
+    </nav>
 
-  @if (auth.user(); as user) {
-    <button mat-button [matMenuTriggerFor]="userMenu" aria-label="Account menu">
-      <mat-icon>account_circle</mat-icon>
-      <span class="username">{{ user.username }}</span>
-    </button>
-    <mat-menu #userMenu="matMenu" xPosition="before">
-      <div class="menu-header" aria-hidden="true">{{ user.email }}</div>
-      <button mat-menu-item (click)="auth.logout()">
-        <mat-icon>logout</mat-icon>
-        <span>Sign out</span>
-      </button>
-    </mat-menu>
-  }
-</mat-toolbar>
+    <div class="header__end">
+      <app-theme-toggle class="theme" />
+
+      @if (auth.user(); as user) {
+        <button mat-stroked-button class="account" [matMenuTriggerFor]="userMenu" aria-label="Account menu">
+          <mat-icon>account_circle</mat-icon>
+          <span class="account__name">{{ user.username }}</span>
+        </button>
+        <mat-menu #userMenu="matMenu" xPosition="before">
+          <div class="menu-header" aria-hidden="true">
+            <span class="mono-label">Signed in as</span>
+            <span>{{ user.email }}</span>
+          </div>
+          <button mat-menu-item (click)="auth.logout()">
+            <mat-icon>logout</mat-icon>
+            <span>Sign out</span>
+          </button>
+        </mat-menu>
+      }
+    </div>
+  </div>
+</header>
 
 <main class="content">
   <router-outlet />
 </main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span class="brand__word">feature<em>flags</em></span>
+    <span class="mono-label">.NET 11 · Angular 22 · SQLite</span>
+    <span class="mono-label">© {{ year }}</span>
+  </div>
+</footer>

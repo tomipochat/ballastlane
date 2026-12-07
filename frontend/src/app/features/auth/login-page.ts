@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
@@ -9,6 +8,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { toApiError } from '../../core/http/api-error';
+import { ThemeToggle } from '../../shared/theme-toggle';
 import { safeReturnUrl } from './safe-return-url';
 
 export const DEMO_CREDENTIALS = { username: 'demo', password: 'Demo1234!' } as const;
@@ -19,11 +19,11 @@ export const DEMO_CREDENTIALS = { username: 'demo', password: 'Demo1234!' } as c
     ReactiveFormsModule,
     RouterLink,
     MatButtonModule,
-    MatCardModule,
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
     MatProgressBarModule,
+    ThemeToggle,
   ],
   templateUrl: './login-page.html',
   styleUrl: './auth-page.scss',

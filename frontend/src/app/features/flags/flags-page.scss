@@ -1,23 +1,80 @@
+@use '@angular/material' as mat;
+
 :host {
   display: block;
 }
 
-.header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
+// ---- Hero -----------------------------------------------------------------------------------------
 
-  h1 {
-    margin: 0;
-    font: var(--mat-sys-headline-medium);
-  }
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  align-items: end;
+  gap: 48px;
+  margin-bottom: 72px;
+}
+
+.hero__title {
+  margin-top: 20px;
+  font-size: clamp(40px, 6vw, 72px);
+}
+
+.lead {
+  max-width: 520px;
+  margin: 20px 0 28px;
+  color: var(--app-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .summary {
-  margin: 4px 0 0;
-  color: var(--mat-sys-on-surface-variant);
+  dl {
+    margin: 0;
+  }
+
+  .summary__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+
+    & + .summary__row {
+      border-top: 1px solid var(--app-border);
+    }
+  }
+
+  dd {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+
+    &.accent {
+      color: var(--app-blue);
+    }
+  }
+}
+
+// ---- Flags section --------------------------------------------------------------------------------
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.section-title {
+  margin-top: 10px;
+  font-size: clamp(32px, 4vw, 48px);
 }
 
 .filters {
@@ -27,72 +84,108 @@
   gap: 12px;
 }
 
+.env-filter {
+  @include mat.button-toggle-overrides(
+    (
+      shape: 999px,
+      height: 40px,
+      label-text-font: var(--app-font-mono),
+      label-text-size: 12px,
+      text-color: var(--app-muted),
+      selected-state-background-color: var(--mat-sys-on-surface),
+      selected-state-text-color: var(--mat-sys-surface),
+      background-color: var(--mat-sys-surface),
+      divider-color: var(--app-border),
+    )
+  );
+  border-color: var(--app-border);
+  text-transform: uppercase;
+}
+
 .search {
-  flex: 1;
-  min-width: 220px;
+  width: 280px;
+  --mat-form-field-outlined-container-color: var(--mat-sys-surface);
 }
 
 .progress-slot {
   height: 4px;
-  margin: 12px 0;
+  margin: 20px 0 12px;
 }
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   list-style: none;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--mat-sys-surface);
+
+  > li + li {
+    border-top: 1px solid var(--app-border);
+  }
 }
 
 .state {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 48px 16px;
-  border: 1px dashed var(--mat-sys-outline-variant);
-  border-radius: 12px;
-  color: var(--mat-sys-on-surface-variant);
+  gap: 12px;
+  padding: 56px 16px;
+  color: var(--app-muted);
   text-align: center;
-
-  mat-icon {
-    width: 40px;
-    height: 40px;
-    font-size: 40px;
-  }
 
   p {
     margin: 0;
+    font-size: 16px;
   }
 
   &.error {
+    border: 1px solid var(--mat-sys-error);
+    border-radius: var(--app-radius-lg);
     color: var(--mat-sys-error);
-    border-color: var(--mat-sys-error);
   }
 }
 
-@media (max-width: 599px) {
-  .header {
-    align-items: flex-start;
-    flex-direction: column;
+// ---- Responsive -----------------------------------------------------------------------------------
+
+@media (max-width: 959px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+}
+
+@media (max-width: 719px) {
+  .filters,
+  .section-head > div:first-child {
+    width: 100%;
   }
 
-  .filters {
-    flex-direction: column;
-    align-items: stretch;
-  }
+  .env-filter {
+    width: 100%;
 
-  mat-button-toggle-group {
-    overflow-x: auto;
-  }
-
-  mat-button-toggle {
-    flex: 1;
+    mat-button-toggle {
+      flex: 1;
+    }
   }
 
   .search {
-    min-width: 0;
+    width: 100%;
+  }
+
+  .lead {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .env-filter {
+    @include mat.button-toggle-overrides(
+      (
+        label-text-size: 10px,
+      )
+    );
   }
 }

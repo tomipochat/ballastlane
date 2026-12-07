@@ -23,8 +23,8 @@
   background: var(--mat-sys-error-container);
 
   &.on {
-    color: var(--mat-sys-on-primary-container);
-    background: var(--mat-sys-primary-container);
+    color: var(--app-blue);
+    background: var(--app-blue-soft);
   }
 }
 
@@ -35,7 +35,15 @@
 }
 
 code {
-  font-family: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--app-font-mono);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 599px) {

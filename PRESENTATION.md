@@ -42,7 +42,7 @@ detail matters:
 | CRUD API with proper verbs and return values | GET/POST/PUT/DELETE → 200/201+Location/204, ProblemDetails on errors |
 | Second API: user creation, login, authorized and non-authorized endpoints | Identity API: `register` and `login` (public), `users/me` (JWT); also public `evaluate` and `health` |
 | Data layer / business layer independent of data and API | Clean Architecture; Application defines ports, Infrastructure implements them |
-| Unit tests for data, business and API | One test project per layer (180 tests) plus 58 frontend tests |
+| Unit tests for data, business and API | One test project per layer (180 tests) plus 61 frontend tests |
 | Frontend with CRUD, responsive, structured | Angular 22 + Material 3, store/container/presentational split |
 | Seeded data and credentials | `demo` / `Demo1234!` and 10 sample flags, created on first run |
 | No symlinks; GENAI.md at root | Checked (`git ls-files -s` shows no mode `120000`) |
@@ -119,7 +119,7 @@ found one real bug, in the evaluate dialog's form submission, which I fixed (det
 7. **Edit** it (key and environment locked) → **Test evaluation** with a few subjects → **Delete** with confirmation.
 8. **Register** a new user → signed in automatically → the user menu shows their email → **Sign out**.
 9. Resize to mobile width to show the responsive layout.
-10. `git log --oneline` to show the red/green commits; `dotnet test` (180 passing) and `npm test` (58 passing).
+10. `git log --oneline` to show the red/green commits; `dotnet test` (180 passing) and `npm test` (61 passing).
 
 ## 4. What I'd do next
 

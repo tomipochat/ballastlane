@@ -1,39 +1,194 @@
-// Include theming for Angular Material with `mat.theme()`.
-// This Sass mixin will define CSS variables that are used for styling Angular Material
-// components according to the Material 3 design spec.
-// Learn more about theming and how to use it for your application's
-// custom components at https://material.angular.dev/guide/theming
+// Visual language inspired by ballastlane.com: Space Grotesk + IBM Plex Mono, ink-navy text on a
+// cool off-white, royal blue accent, orange calls to action, hairline borders and 8px corners.
+// Angular Material reads the --mat-sys-* system variables, so overriding them re-skins every
+// component; `light-dark()` gives each token a light and a dark value driven by `color-scheme`.
 @use '@angular/material' as mat;
 
 html {
   height: 100%;
+  color-scheme: light dark;
+
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: mat.$blue-palette,
+        tertiary: mat.$orange-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: ('Space Grotesk', system-ui, sans-serif),
+        brand-family: ('Space Grotesk', system-ui, sans-serif),
+        bold-weight: 700,
+        medium-weight: 500,
+        regular-weight: 400,
+      ),
       density: 0,
+    )
+  );
+
+  // ---- Brand tokens ---------------------------------------------------------------------------
+  --app-ink: #0b1220;
+  --app-paper: #f4f6fa;
+  --app-blue: light-dark(#2b50ba, #9db1ee);
+  --app-blue-strong: #2b50ba;
+  --app-blue-soft: light-dark(#dce4ff, #18254a);
+  --app-orange: #fe5a0b;
+  --app-orange-soft: light-dark(#ffe9de, #3b1c0c);
+  --app-orange-text: light-dark(#b23d03, #ffb48f);
+  --app-muted: light-dark(#5b6475, #8c98b0);
+  --app-border: light-dark(#dce2ec, #233049);
+  --app-border-strong: light-dark(#b7c0d1, #3a4763);
+  --app-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --app-radius: 8px;
+  --app-radius-lg: 12px;
+
+  // ---- Material system overrides --------------------------------------------------------------
+  --mat-sys-primary: var(--app-blue);
+  --mat-sys-on-primary: light-dark(#ffffff, #0b1220);
+  --mat-sys-primary-container: var(--app-blue-soft);
+  --mat-sys-on-primary-container: light-dark(#1b3483, #dce4ff);
+  --mat-sys-background: light-dark(#f4f6fa, #0b1220);
+  --mat-sys-on-background: light-dark(#0b1220, #f4f6fa);
+  --mat-sys-surface: light-dark(#ffffff, #111a2c);
+  --mat-sys-on-surface: light-dark(#0b1220, #f4f6fa);
+  --mat-sys-on-surface-variant: var(--app-muted);
+  --mat-sys-surface-container-lowest: light-dark(#ffffff, #0d1526);
+  --mat-sys-surface-container-low: light-dark(#fafbfd, #111a2c);
+  --mat-sys-surface-container: light-dark(#f4f6fa, #152036);
+  --mat-sys-surface-container-high: light-dark(#ffffff, #182439);
+  --mat-sys-surface-container-highest: light-dark(#e6eaf2, #1e2b44);
+  --mat-sys-outline: var(--app-border-strong);
+  --mat-sys-outline-variant: var(--app-border);
+  --mat-sys-inverse-surface: light-dark(#0b1220, #f4f6fa);
+  --mat-sys-inverse-on-surface: light-dark(#f4f6fa, #0b1220);
+
+  @include mat.button-overrides(
+    (
+      filled-container-shape: var(--app-radius),
+      outlined-container-shape: var(--app-radius),
+      text-container-shape: var(--app-radius),
+      outlined-outline-color: var(--app-border-strong),
+    )
+  );
+  @include mat.form-field-overrides(
+    (
+      outlined-container-shape: var(--app-radius),
+      outlined-outline-color: var(--app-border-strong),
+    )
+  );
+  @include mat.dialog-overrides(
+    (
+      container-shape: var(--app-radius-lg),
+    )
+  );
+  @include mat.menu-overrides(
+    (
+      container-shape: var(--app-radius),
     )
   );
 }
 
+// Explicit choice from the theme switch wins over the OS preference.
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
 body {
-  // Follow the operating system's light/dark preference.
-  color-scheme: light dark;
-
-  // Set a default background, font and text colors for the application using
-  // Angular Material's system-level CSS variables. Learn more about these
-  // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
-
-  // Reset the user agent margin.
   margin: 0;
   height: 100%;
+  background-color: var(--mat-sys-background);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  -webkit-font-smoothing: antialiased;
 }
+
+// ---- Shared building blocks ---------------------------------------------------------------------
+
+/** Mono, uppercase micro-label: "[01] — FLAGS", table labels, tags. */
+.mono-label {
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+
+/** Pill with a status dot, used above headlines. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  background: var(--mat-sys-surface);
+
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--app-orange);
+    box-shadow: 0 0 0 3px var(--app-orange-soft);
+  }
+}
+
+/** Bold, tightly tracked display heading; wrap the second half in <em> for the blue accent. */
+.display {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: var(--mat-sys-on-surface);
+
+  em {
+    font-style: normal;
+    color: var(--app-blue);
+  }
+}
+
+/** Orange primary call to action ("Contact Us →" on the reference site). */
+.mat-mdc-unelevated-button.cta {
+  --mat-button-filled-container-color: var(--app-orange);
+  --mat-button-filled-label-text-color: var(--app-ink);
+  --mat-button-filled-label-text-weight: 500;
+  height: 44px;
+  padding: 0 20px;
+}
+
+/** White, hairline-bordered secondary button. */
+.mat-mdc-outlined-button.secondary {
+  --mat-button-outlined-label-text-color: var(--mat-sys-on-surface);
+  background: var(--mat-sys-surface);
+  height: 44px;
+  padding: 0 20px;
+}
+
+/** Card with the blue header strip ("spec card"). */
+.spec-card {
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
+  background: var(--mat-sys-surface);
+}
+
+.spec-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--app-blue-strong);
+
+  .mono-label {
+    color: #ffffff;
+    font-weight: 600;
+  }
+}
+
 // Error variant for MatSnackBar (see FlagsPage.notify).
 .snack-error {
   --mat-snack-bar-container-color: var(--mat-sys-error-container);

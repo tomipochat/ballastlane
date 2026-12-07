@@ -1,4 +1,7 @@
-<h2 mat-dialog-title>Test evaluation</h2>
+<h2 mat-dialog-title class="title">
+  <span class="mono-label">[eval] — Public API</span>
+  <span>Test evaluation</span>
+</h2>
 
 <mat-dialog-content>
   <p class="intro">
@@ -10,7 +13,7 @@
       <mat-label>Subject (user id, session id...)</mat-label>
       <input matInput [formControl]="subject" autocomplete="off" />
     </mat-form-field>
-    <button mat-flat-button type="submit" [disabled]="subject.invalid || loading()">Evaluate</button>
+    <button mat-flat-button type="submit" class="cta" [disabled]="subject.invalid || loading()">Evaluate</button>
   </form>
 
   <div aria-live="polite">
