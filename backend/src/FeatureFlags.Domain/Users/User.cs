@@ -7,12 +7,20 @@ public sealed class User
 {
     public User(Guid id, string username, string email, string passwordHash, DateTimeOffset createdAt)
     {
-        throw new NotImplementedException();
+        ArgumentException.ThrowIfNullOrWhiteSpace(username);
+        ArgumentException.ThrowIfNullOrWhiteSpace(email);
+        ArgumentException.ThrowIfNullOrWhiteSpace(passwordHash);
+
+        Id = id;
+        Username = username;
+        Email = email;
+        PasswordHash = passwordHash;
+        CreatedAt = createdAt;
     }
 
     public Guid Id { get; }
-    public string Username { get; } = string.Empty;
-    public string Email { get; } = string.Empty;
-    public string PasswordHash { get; } = string.Empty;
+    public string Username { get; }
+    public string Email { get; }
+    public string PasswordHash { get; }
     public DateTimeOffset CreatedAt { get; }
 }
